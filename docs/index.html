@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainPDF — 100% Offline PDF Toolkit</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --badge-bg: #dcfce7;
+      --badge-text: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 48px;
+    }
+    .brand { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .ver {
+      font-size: 12px; font-weight: 600; background: #e2e8f0; color: #334155;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 12px; cursor: pointer; font-size: 13px; color: var(--text);
+    }
+    .hero { text-align: center; padding: 24px 0 40px; }
+    .pill {
+      display: inline-block; background: var(--badge-bg); color: var(--badge-text);
+      font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 42px; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 10px;
+      font-weight: 600; text-decoration: none; font-size: 15px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px; margin: 40px 0;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .support-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px; text-align: center; margin-top: 32px;
+    }
+    footer {
+      margin-top: 48px; text-align: center; color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">PlainPDF <span class="ver">v1.0</span></div>
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">中文</button>
+    </header>
+
+    <section class="hero">
+      <div class="pill" data-en="100% Offline · No Account · No Subscription" data-zh="100% 本地离线 · 无需账号 · 永不订阅">
+        100% Offline · No Account · No Subscription
+      </div>
+      <h1 data-en="Simple, Fast, Private PDF Tools." data-zh="纯粹、极速、本地隐私的 PDF 工具箱">
+        Simple, Fast, Private PDF Tools.
+      </h1>
+      <p class="subtitle" data-en="Merge, split, rotate, convert images to PDF, and compress documents completely offline on Windows — available as both a clean desktop app and CLI."
+         data-zh="在 Windows 上完全离线完成合并、拆分、旋转、图片转 PDF 与压缩——同时提供简洁桌面端与命令行工具。">
+        Merge, split, rotate, convert images to PDF, and compress documents completely offline on Windows — available as both a clean desktop app and CLI.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/jinzema/PlainPDF/releases" data-en="Download on GitHub Releases" data-zh="前往 GitHub Releases 下载">
+          Download on GitHub Releases
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/jinzema/PlainPDF" data-en="View Source on GitHub" data-zh="查看 GitHub 源码">
+          View Source on GitHub
+        </a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 data-en="Merge & Split" data-zh="合并与拆分">Merge & Split</h3>
+        <p data-en="Combine multiple PDFs or extract exact page ranges (e.g. 1-3,5) in seconds." data-zh="快速合并多个 PDF，或按页码范围（如 1-3,5）精准提取页面。">
+          Combine multiple PDFs or extract exact page ranges (e.g. 1-3,5) in seconds.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="Rotate & Compress" data-zh="旋转与压缩">Rotate & Compress</h3>
+        <p data-en="Fix page orientation by 90°/180°/270° and shrink PDF file size locally." data-zh="支持按 90°/180°/270° 旋转指定页面，并在本地压缩 PDF 体积。">
+          Fix page orientation by 90°/180°/270° and shrink PDF file size locally.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="Images to PDF" data-zh="图片转 PDF">Images to PDF</h3>
+        <p data-en="Convert PNG, JPG, BMP, GIF, TIFF, and WebP files into a single PDF." data-zh="将 PNG、JPG、BMP、GIF、TIFF、WebP 图片一键合并为 PDF。">
+          Convert PNG, JPG, BMP, GIF, TIFF, and WebP files into a single PDF.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="GUI + CLI" data-zh="桌面端 + 命令行">GUI + CLI</h3>
+        <p data-en="Friendly WPF desktop interface plus plainpdf CLI for scripts and automation." data-zh="提供直观的 Windows 桌面界面，以及方便脚本自动化的 plainpdf 命令行。">
+          Friendly WPF desktop interface plus plainpdf CLI for scripts and automation.
+        </p>
+      </div>
+    </section>
+
+    <section class="support-box">
+      <h3 data-en="Support PlainPDF" data-zh="请作者喝杯咖啡 ☕">Support PlainPDF</h3>
+      <p style="color: var(--muted); font-size: 14px;" data-en="PlainPDF is built to stay clean, offline, and free of subscriptions. If it saves you time, consider supporting development."
+         data-zh="PlainPDF 坚持本地离线、无账号、无订阅。如果它帮你节省了时间，欢迎支持后续维护与新功能开发。">
+        PlainPDF is built to stay clean, offline, and free of subscriptions. If it saves you time, consider supporting development.
+      </p>
+      <a class="btn btn-secondary" href="https://github.com/jinzema/PlainPDF" data-en="Star or Sponsor on GitHub" data-zh="在 GitHub 点 Star 或赞助">
+        Star or Sponsor on GitHub
+      </a>
+    </section>
+
+    <footer>
+      <a href="./privacy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a> ·
+      <a href="https://github.com/jinzema/PlainPDF">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/majinze">LinkedIn</a>
+    </footer>
+  </div>
+
+  <script>
+    let current = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    function applyLang() {
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + current);
+      });
+      document.getElementById('langBtn').textContent = current === 'en' ? '中文' : 'English';
+    }
+    function toggleLang() {
+      current = current === 'en' ? 'zh' : 'en';
+      applyLang();
+    }
+    applyLang();
+  </script>
+</body>
+</html>
